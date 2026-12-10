@@ -1,33 +1,12 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101014"><title>Redlock — Registro de campaña</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">R</span><span><b>REDLOCK</b><small>CAMPAIGN ARCHIVE</small></span></a>
-      <div class="side-label">GESTIÓN</div>
-      <button class="nav active" data-view="overview">◈ <span>Resumen</span></button>
-      <button class="nav" data-view="players">♟ <span>Jugadores</span></button>
-      <button class="nav" data-view="statistics">▤ <span>Estadísticas</span></button>
-      <div class="sidebar-bottom"><span class="status-dot"></span> Datos guardados en este navegador</div>
-    </aside>
-    <main class="main">
-      <header class="topbar"><div><div class="eyebrow">ARCHIVO DE CAMPAÑA / D&D</div><h1 id="page-title">Resumen</h1></div><div class="top-actions"><button class="btn ghost" id="export-btn">Exportar copia</button><label class="btn ghost file-label">Importar<input id="import-file" type="file" accept="application/json"></label><button class="btn primary" id="add-player-top">＋ Nuevo jugador</button></div></header>
-      <section id="overview-view" class="view">
-        <div class="hero"><div><div class="eyebrow gold">EL REGISTRO DE TU MUNDO</div><h2>Cada historia deja<br><em>sus estadísticas.</em></h2><p>Un solo lugar para registrar, comparar y actualizar el progreso de tu grupo.</p></div><div class="hero-sigil">R</div></div>
-        <div class="metric-grid"><article class="metric"><span>JUGADORES REGISTRADOS</span><strong id="metric-players">0</strong><small>En tu campaña</small></article><article class="metric"><span>ATRIBUTOS REGISTRADOS</span><strong id="metric-stats">0</strong><small>Campos personalizados</small></article><article class="metric"><span>ÚLTIMA ACTUALIZACIÓN</span><strong id="metric-date">—</strong><small>Guardado local</small></article></div>
-        <div class="section-head"><div><div class="eyebrow">VISTA RÁPIDA</div><h2>Tu grupo</h2></div><button class="btn ghost" data-goto="players">Ver todos →</button></div>
-        <div id="overview-players" class="player-grid"></div>
-      </section>
-      <section id="players-view" class="view hidden"><div class="section-head"><div><div class="eyebrow">ARCHIVO DE PERSONAJES</div><h2>Jugadores</h2><p class="muted">Seleccioná un personaje para consultar o editar sus datos.</p></div><button class="btn primary" id="add-player">＋ Añadir jugador</button></div><div id="players-list" class="player-grid"></div></section>
-      <section id="statistics-view" class="view hidden"><div class="section-head"><div><div class="eyebrow">REGISTRO COMPLETO</div><h2>Estadísticas generales</h2><p class="muted">Editá valores directamente desde la ficha de cada jugador.</p></div><button class="btn ghost" id="manage-fields">⚙ Administrar campos</button></div><div class="table-wrap"><table id="stats-table"><thead></thead><tbody></tbody></table></div></section>
-    </main>
-  </div>
-  <dialog id="player-dialog"><form method="dialog" id="player-form"><div class="dialog-head"><div><div class="eyebrow">FICHA DE PERSONAJE</div><h2 id="dialog-title">Nuevo jugador</h2></div><button class="icon-btn" value="cancel" aria-label="Cerrar">✕</button></div><input type="hidden" id="player-id"><div class="form-grid" id="player-fields"></div><div class="dialog-actions"><button type="button" class="btn danger ghost" id="delete-player">Eliminar</button><span></span><button class="btn ghost" value="cancel">Cancelar</button><button class="btn primary" id="save-player" value="default">Guardar cambios</button></div></form></dialog>
-  <dialog id="fields-dialog"><form method="dialog"><div class="dialog-head"><div><div class="eyebrow">CONFIGURACIÓN</div><h2>Campos de estadísticas</h2></div><button class="icon-btn" value="cancel">✕</button></div><p class="muted">Agregá las estadísticas propias de tu sistema. Los nuevos campos aparecerán en todas las fichas.</p><div id="field-list" class="field-list"></div><div class="add-field"><input id="new-field" placeholder="Nombre del nuevo campo"><button class="btn primary" id="add-field-btn" value="default">＋ Agregar</button></div><div class="dialog-actions"><span></span><button class="btn primary" value="default">Listo</button></div></form></dialog>
-  <script src="app.js"></script>
-</body></html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111116"><title>Redlock — Panel de campaña</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="app">
+<header class="top"><a class="brand" href="#"><span class="sigil">R</span><span><b>REDLOCK</b><small>CAMPAIGN LEDGER</small></span></a><div class="top-right"><span class="save-state" id="save-state">● Guardado local</span><button class="btn soft" id="export-btn">Exportar</button><label class="btn soft">Importar<input id="import-file" type="file" accept="application/json" hidden></label><button class="btn gold" id="add-player">＋ Jugador</button></div></header>
+<main><section class="intro"><div><div class="kicker">ARCHIVO DE CAMPAÑA · D&amp;D</div><h1>Registro de <em>jugadores</em></h1><p>Una planilla viva para cargar resultados, seguir estadísticas y consultar los rankings de tu grupo.</p></div><div class="intro-count"><strong id="player-count">0</strong><span>JUGADORES</span></div></section>
+<nav class="tabs"><button class="tab active" data-tab="sheet">▦ Planilla general</button><button class="tab" data-tab="rankings">♜ Rankings</button><button class="tab" data-tab="manage">⚙ Administrar datos</button></nav>
+<section id="sheet-panel" class="panel"><div class="panel-head"><div><div class="kicker">DATOS DE LA CAMPAÑA</div><h2>Estadísticas de jugadores</h2></div><div class="tools"><input id="search" placeholder="Buscar jugador…"><button class="btn soft" id="reset-filter">Limpiar</button></div></div><div class="table-scroll"><table id="players-table"><thead></thead><tbody></tbody></table></div><p class="hint">Seleccioná una fila para editarla. Los cambios se guardan automáticamente en este navegador.</p></section>
+<section id="rankings-panel" class="panel hidden"><div class="panel-head"><div><div class="kicker">CLASIFICACIONES</div><h2>Rankings de campaña</h2></div></div><div id="leaderboards" class="boards"></div></section>
+<section id="manage-panel" class="panel hidden"><div class="panel-head"><div><div class="kicker">CONFIGURACIÓN</div><h2>Administrar planilla</h2></div></div><div class="manage-grid"><article class="manage-card"><h3>Columnas estadísticas</h3><p>Agregá o quitá columnas para adaptar la planilla a tu sistema.</p><div id="field-list"></div><div class="inline-add"><input id="new-field" placeholder="Nombre de la columna"><button class="btn gold" id="add-field">Agregar</button></div></article><article class="manage-card"><h3>Datos y copias</h3><p>Exportá un respaldo JSON para conservar o transferir los datos.</p><button class="btn soft" id="export-second">Descargar respaldo</button><p class="small-note">Esta versión guarda la información en el navegador actual. Para compartirla entre dispositivos será necesaria una base de datos o sincronización.</p></article></div></section>
+</main></div>
+<dialog id="player-dialog"><form id="player-form"><div class="dialog-head"><div><div class="kicker">FICHA DE JUGADOR</div><h2 id="dialog-title">Nuevo jugador</h2></div><button type="button" class="x" id="close-dialog">✕</button></div><input type="hidden" id="player-id"><div class="form-grid" id="player-fields"></div><div class="dialog-actions"><button type="button" class="btn danger" id="delete-player">Eliminar</button><span></span><button type="button" class="btn soft" id="cancel-player">Cancelar</button><button type="submit" class="btn gold">Guardar cambios</button></div></form></dialog>
+<script src="app.js"></script></body></html>
